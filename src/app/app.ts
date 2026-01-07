@@ -1,17 +1,32 @@
 import { Component, OnInit } from '@angular/core';
-import { FaceSnapComponent } from './face-snap/face-snap';
-import { FaceSnapModel } from './models/face-snap';
+import { Header } from './header/header';
+import { RouterOutlet } from '@angular/router';
+import { filter, interval, map, Observable } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [FaceSnapComponent],
+  imports: [
+    AsyncPipe,
+    Header,
+    RouterOutlet
+  ],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App implements OnInit {
-  mySnap!: FaceSnapModel;
+  interval$!: Observable<string>;
 
   ngOnInit() {
-    this.mySnap = new FaceSnapModel('Archibald', 'Mon meilleur ami depuis tout petit !', 'https://cdn.pixabay.com/photo/2015/05/31/16/03/teddy-bear-792273_1280.jpg', new Date(), 0);
+    this.interval$ = interval(1000).pipe(
+      filter((value: number) => value % 3 === 0),
+      map(value => value % 2 === 0 ?
+        `Je suis ${value} et je suis pair` :
+        `Je suis ${value} et je suis impair`
+      )
+    );
+
+
   }
+
 }
