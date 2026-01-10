@@ -45,4 +45,18 @@ export class FaceSnapsService {
         const faceSnap = this.getFaceSnapById(faceSnapId);
         faceSnap.snap(snapType);
     }
+
+    addFaceSnap(formValue: { title: string, description: string, imageUrl: string, location?: string }) {
+        const faceSnap = new FaceSnapModel(
+            formValue.title,
+            formValue.description,
+            formValue.imageUrl,
+            new Date(),
+            0
+        );
+        if (formValue.location) {
+            faceSnap.withLocation(formValue.location);
+        }
+        this.faceSnaps.push(faceSnap);
+    }
 }
